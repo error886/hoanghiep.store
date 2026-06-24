@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read on products, articles, settings, comments
+    match /products/{document} {
+      allow read: if true;
+      allow write: if true; // Admin/authenticated operations
+    }
+    match /articles/{document} {
+      allow read: if true;
+      allow write: if true; // Admin/authenticated operations
+    }
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if true; // Admin/authenticated operations
+    }
+    match /comments/{document} {
+      allow read: if true;
+      allow write: if true; // Guest comment submission & admin approval
+    }
+
+    // Allow guests to submit orders, and admins to manage them
+    match /sim_orders/{document} {
+      allow read, write: if true;
+    }
+    match /wifi_orders/{document} {
+      allow read, write: if true;
+    }
+    match /repair_orders/{document} {
+      allow read, write: if true;
+    }
+    match /user_roles/{document} {
+      allow read, write: if true;
+    }
+  }
+}

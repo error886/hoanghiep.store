@@ -1,0 +1,124 @@
+{
+  "collections": {
+    "sim_orders": {
+      "description": "Danh sách đăng ký SIM của du học sinh",
+      "fields": {
+        "id": "string",
+        "fullName": "string",
+        "university": "string",
+        "kakaoId": "string",
+        "deliveryAddress": "string",
+        "entryDate": "string",
+        "simType": "string",
+        "phoneNumber": "string?",
+        "status": "string ('pending' | 'processing' | 'completed')",
+        "createdAt": "string"
+      }
+    },
+    "wifi_orders": {
+      "description": "Danh sách đăng ký lắp đặt cáp Wifi cố định",
+      "fields": {
+        "id": "string",
+        "address": "string",
+        "moveDate": "string",
+        "phoneNumber": "string",
+        "speed": "string",
+        "duration": "string",
+        "status": "string ('pending' | 'processing' | 'completed')",
+        "createdAt": "string"
+      }
+    },
+    "repair_orders": {
+      "description": "Danh sách đặt lịch sửa chữa thiết bị di động",
+      "fields": {
+        "id": "string",
+        "fullName": "string",
+        "phoneNumber": "string",
+        "kakaoId": "string",
+        "deviceModel": "string",
+        "serviceType": "string",
+        "note": "string?",
+        "appointmentDate": "string",
+        "status": "string ('pending' | 'processing' | 'completed')",
+        "createdAt": "string"
+      }
+    },
+    "products": {
+      "description": "Danh sách sản phẩm Apple Store",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "category": "string",
+        "price": "number",
+        "batteryHealth": "string",
+        "storage": "string",
+        "color": "array of string",
+        "imageUrl": "string",
+        "status": "string",
+        "description": "string",
+        "specs": "map of string to string"
+      }
+    },
+    "articles": {
+      "description": "Các bài viết blog, chia sẻ cẩm nang, kinh nghiệm Hàn Quốc",
+      "fields": {
+        "id": "string",
+        "slug": "string",
+        "title": "string",
+        "excerpt": "string",
+        "content": "string",
+        "category": "string",
+        "thumbnailUrl": "string",
+        "author": "string",
+        "readTime": "string",
+        "createdAt": "string",
+        "views": "number"
+      }
+    },
+    "comments": {
+      "description": "Bình luận trên các bài viết blog",
+      "fields": {
+        "id": "string",
+        "articleId": "string",
+        "author": "string",
+        "content": "string",
+        "createdAt": "string",
+        "status": "string ('pending' | 'approved')"
+      }
+    },
+    "settings": {
+      "description": "Cấu hình tiêu đề, giới thiệu cho trang chủ và các trang con",
+      "documents": {
+        "homepage": {
+          "heroTitle": "string",
+          "heroHighlight": "string",
+          "heroTagline": "string",
+          "heroSubtagline": "string",
+          "heroDescription": "string",
+          "supportCount": "string"
+        },
+        "otherpages": {
+          "simPageTitle": "string",
+          "simPageSubtitle": "string",
+          "wifiPageTitle": "string",
+          "wifiPageSubtitle": "string",
+          "hanpassPageTitle": "string",
+          "hanpassPageSubtitle": "string",
+          "repairPageTitle": "string",
+          "repairPageSubtitle": "string"
+        }
+      }
+    },
+    "user_roles": {
+      "description": "Phân quyền truy cập trang quản trị",
+      "fields": {
+        "id": "string",
+        "email": "string",
+        "name": "string",
+        "role": "string",
+        "grantedBy": "string",
+        "grantedAt": "string"
+      }
+    }
+  }
+}

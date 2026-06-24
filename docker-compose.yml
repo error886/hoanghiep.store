@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  hoanghiep-store:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hoanghiep_store_web
+    ports:
+      - "80:80"
+    restart: always
