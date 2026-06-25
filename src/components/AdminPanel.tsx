@@ -9,7 +9,7 @@ import {
   Users, Smartphone, Wifi, CheckCircle, Clock, 
   Trash2, FileDown, Search, ArrowRight, ShieldCheck, Mail, Database,
   Plus, Edit2, Save, X, Eye, FileText, Check, Settings, Layout, Globe,
-  MessageSquare, Sliders, AlertCircle, Sparkles, LogIn, Key, HelpCircle, Wrench
+  MessageSquare, Sliders, AlertCircle, Sparkles, LogIn, Key, HelpCircle, Wrench, Upload
 } from 'lucide-react';
 import { SimOrder, WifiOrder, RepairOrder, Product, Article, Review } from '../types';
 import { 
@@ -27,6 +27,45 @@ import {
 } from '../lib/dbService';
 import { signInWithPopup } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
+
+const compressAndLoadImage = (file: File, callback: (base64: string) => void) => {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      let width = img.width;
+      let height = img.height;
+      const MAX_WIDTH = 800;
+      const MAX_HEIGHT = 800;
+
+      if (width > height) {
+        if (width > MAX_WIDTH) {
+          height *= MAX_WIDTH / width;
+          width = MAX_WIDTH;
+        }
+      } else {
+        if (height > MAX_HEIGHT) {
+          width *= MAX_HEIGHT / height;
+          height = MAX_HEIGHT;
+        }
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7); // 70% quality compression
+        callback(dataUrl);
+      } else {
+        callback(reader.result as string);
+      }
+    };
+    img.src = e.target?.result as string;
+  };
+  reader.readAsDataURL(file);
+};
 
 interface BlogComment {
   id: string;
@@ -126,8 +165,7 @@ export default function AdminPanel({
     }
     if (rolesList.length === 0) {
       rolesList = [
-        { email: 'cuong.soft86@gmail.com', name: 'Cường Soft', role: 'Admin' },
-        { email: 'Pentaping17044@gmail.com', name: 'Hiệp Admin', role: 'Admin' }
+        { email: 'cuong.soft86@gmail.com', name: 'Cường Soft', role: 'Admin' }
       ];
     }
     const user = rolesList.find((r: any) => r.email.trim().toLowerCase() === authEmail.trim().toLowerCase());
@@ -856,14 +894,49 @@ export default function AdminPanel({
                         </div>
                       </div>
 
-                      <div className="space-y-1">
-                        <label className="font-bold text-gray-700 block">Ảnh minh họa (Unsplash URL)</label>
-                        <input 
-                          type="text" 
-                          value={productForm.imageUrl}
-                          onChange={(e) => setProductForm(prev => ({ ...prev, imageUrl: e.target.value }))}
-                          className="w-full bg-white border rounded-lg p-2 outline-none"
-                        />
+                      <div className="space-y-1.5">
+                        <label className="font-bold text-gray-700 block">Ảnh minh họa</label>
+                        {/* Drag and Drop Upload Box */}
+                        <div 
+                          className="border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-xl p-3 bg-slate-50 hover:bg-slate-100/50 transition-all text-center cursor-pointer relative"
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                              compressAndLoadImage(e.dataTransfer.files[0], (base64) => {
+                                setProductForm(prev => ({ ...prev, imageUrl: base64 }));
+                              });
+                            }
+                          }}
+                          onClick={() => {
+                            const input = document.createElement('input');
+                            input.type = 'file';
+                            input.accept = 'image/*';
+                            input.onchange = (e: any) => {
+                              if (e.target.files && e.target.files[0]) {
+                                compressAndLoadImage(e.target.files[0], (base64) => {
+                                  setProductForm(prev => ({ ...prev, imageUrl: base64 }));
+                                });
+                              }
+                            };
+                            input.click();
+                          }}
+                        >
+                          {productForm.imageUrl && productForm.imageUrl.startsWith('data:') ? (
+                            <div className="flex items-center justify-center gap-2">
+                              <img src={productForm.imageUrl} className="h-10 w-10 object-cover rounded" alt="Xem trước" />
+                              <span className="text-[11px] text-emerald-600 font-bold">Đã tải ảnh cục bộ thành công! Click để đổi</span>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col items-center justify-center gap-1 py-1">
+                              <Upload className="h-5 w-5 text-slate-400 mx-auto" />
+                              <p className="text-[11px] text-slate-500 font-semibold">Kéo & thả hoặc Click để tải ảnh từ máy tính</p>
+                              <p className="text-[9px] text-slate-400">Tự động nén ảnh tối ưu kích thước</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -1165,14 +1238,49 @@ export default function AdminPanel({
                               className="w-full bg-white border rounded-lg p-1.5"
                             />
                           </div>
-                          <div>
-                            <label className="font-bold text-slate-700">Hình nền (Unsplash)</label>
-                            <input 
-                              type="text" 
-                              value={articleForm.thumbnailUrl} 
-                              onChange={(e) => setArticleForm(prev => ({ ...prev, thumbnailUrl: e.target.value }))}
-                              className="w-full bg-white border rounded-lg p-1.5"
-                            />
+                          <div className="space-y-1.5">
+                            <label className="font-bold text-slate-700 block">Hình nền</label>
+                            {/* Drag and Drop Upload Box for Article Thumbnail */}
+                            <div 
+                              className="border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-xl p-3 bg-slate-50 hover:bg-slate-100/50 transition-all text-center cursor-pointer relative"
+                              onDragOver={(e) => {
+                                e.preventDefault();
+                              }}
+                              onDrop={(e) => {
+                                e.preventDefault();
+                                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                                  compressAndLoadImage(e.dataTransfer.files[0], (base64) => {
+                                    setArticleForm(prev => ({ ...prev, thumbnailUrl: base64 }));
+                                  });
+                                }
+                              }}
+                              onClick={() => {
+                                const input = document.createElement('input');
+                                input.type = 'file';
+                                input.accept = 'image/*';
+                                input.onchange = (e: any) => {
+                                  if (e.target.files && e.target.files[0]) {
+                                    compressAndLoadImage(e.target.files[0], (base64) => {
+                                      setArticleForm(prev => ({ ...prev, thumbnailUrl: base64 }));
+                                    });
+                                  }
+                                };
+                                input.click();
+                              }}
+                            >
+                              {articleForm.thumbnailUrl && articleForm.thumbnailUrl.startsWith('data:') ? (
+                                <div className="flex items-center justify-center gap-2">
+                                  <img src={articleForm.thumbnailUrl} className="h-10 w-14 object-cover rounded" alt="Xem trước" />
+                                  <span className="text-[11px] text-emerald-600 font-bold">Đã tải ảnh cục bộ thành công! Click để đổi</span>
+                                </div>
+                              ) : (
+                                <div className="flex flex-col items-center justify-center gap-1 py-1">
+                                  <Upload className="h-5 w-5 text-slate-400 mx-auto" />
+                                  <p className="text-[11px] text-slate-500 font-semibold">Kéo & thả hoặc Click tải ảnh</p>
+                                  <p className="text-[9px] text-slate-400">Tự động nén tối ưu</p>
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
 
