@@ -191,7 +191,7 @@ export default function App() {
 
   // Inbox launch handler
   const handleOpenInbox = (subject?: string) => {
-    window.open('https://m.me/hoanghiepstore.hanquoc', '_blank', 'noopener,noreferrer');
+    window.open('https://m.me/100036150785907', '_blank', 'noopener,noreferrer');
   };
 
   // Get only homepage Apple Products requested by the user

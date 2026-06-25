@@ -17,7 +17,7 @@ interface ProductDetailsModalProps {
 }
 
 export default function ProductDetailsModal({ product, onClose }: ProductDetailsModalProps) {
-  const messengerUrl = `https://m.me/hoanghiepstore.hanquoc?text=Xin%20chào%20Hoàng%20Hiệp%20Store%2C%20mình%20muốn%20nhận%20tư%20vấn%20và%20ưu%20đãi%20cho%20sản%20phẩm%20${encodeURIComponent(product.name)}%20(${product.storage})`;
+  const messengerUrl = `https://m.me/100036150785907?text=Xin%20chào%20Hoàng%20Hiệp%20Store%2C%20mình%20muốn%20nhận%20tư%20vấn%20và%20ưu%20đãi%20cho%20sản%20phẩm%20${encodeURIComponent(product.name)}%20(${product.storage})`;
 
   return (
     <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 animate-fade-in">

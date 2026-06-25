@@ -126,7 +126,8 @@ export default function AdminPanel({
     }
     if (rolesList.length === 0) {
       rolesList = [
-        { email: 'cuong.soft86@gmail.com', name: 'Cường Soft', role: 'Admin' }
+        { email: 'cuong.soft86@gmail.com', name: 'Cường Soft', role: 'Admin' },
+        { email: 'Pentaping17044@gmail.com', name: 'Hiệp Admin', role: 'Admin' }
       ];
     }
     const user = rolesList.find((r: any) => r.email.trim().toLowerCase() === authEmail.trim().toLowerCase());
